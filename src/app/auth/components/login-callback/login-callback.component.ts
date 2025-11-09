@@ -17,8 +17,12 @@ export class LoginCallbackComponent implements OnInit {
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       const token = params['token'];
+      const name = params['name'];
+      const email = params['email'];
+      const picture = params['picture'];
       if (token) {
-        this.authService.handleLoginSuccess(token);
+        this.authService.handleLoginSuccess(token, name, email, picture);
+        this.router.navigate(['/dashboard'])
       } else {
         this.router.navigate(['/login']);
       }
