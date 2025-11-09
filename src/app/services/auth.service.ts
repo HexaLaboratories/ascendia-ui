@@ -22,13 +22,19 @@ export class AuthService {
     return !!localStorage.getItem('token');
   }
 
-  handleLoginSuccess(token: string) {
+  handleLoginSuccess(token: string, name: string, email: string, picture: string) {
     localStorage.setItem('token', token);
+    localStorage.setItem('name', name);
+    localStorage.setItem('email', email);
+    localStorage.setItem('picture', picture);
     this.router.navigate(['/dashboard']);
   }
 
   logout() {
     localStorage.removeItem('token');
+    localStorage.removeItem('name');
+    localStorage.removeItem('email');
+    localStorage.removeItem('picture');
     this.router.navigate(['/login']);
   }
 }
