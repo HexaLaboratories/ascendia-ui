@@ -10,6 +10,9 @@ import { LoginCallbackComponent } from './components/login-callback/login-callba
   ],
   imports: [
     CommonModule
+  ],
+  exports: [
+    LoginComponent
   ]
 })
 export class AuthModule { }
