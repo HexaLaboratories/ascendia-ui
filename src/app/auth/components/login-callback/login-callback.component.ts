@@ -20,8 +20,10 @@ export class LoginCallbackComponent implements OnInit {
       const name = params['name'];
       const email = params['email'];
       const picture = params['picture'];
+      const given_name = params['given_name'];
+      const family_name = params['family_name'];
       if (token) {
-        this.authService.handleLoginSuccess(token, name, email, picture);
+        this.authService.handleLoginSuccess(token, name, email, picture, given_name, family_name);
         this.router.navigate(['/dashboard'])
       } else {
         this.router.navigate(['/login']);
