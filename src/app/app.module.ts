@@ -8,11 +8,13 @@ import { AuthModule } from './auth/auth.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { NavbarComponent } from './navbar/navbar.component';
 import { RouterModule } from '@angular/router';
+import { SkillAnalysisComponent } from './skill-analysis/skill-analysis.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    NavbarComponent
+    NavbarComponent,
+    SkillAnalysisComponent
   ],
   imports: [
     BrowserModule,

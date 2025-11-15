@@ -181,6 +181,7 @@ a:focus {
   background: transparent;
   border: none;
   transition: all 0.3s ease;
+  border-color: #5f72bd !important;
 }
 
 .btn-gradient i {
@@ -193,6 +194,16 @@ a:focus {
 
 #sidebarCollapse {
     color: #fff;
+}
+
+.welcome-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #5f72bd 0%, #9b63b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .comp-view {

@@ -23,7 +23,8 @@ export class NavbarComponent implements OnInit {
   }
 
   menuItems = [
-    { name: 'Dashboard', icon: 'fa-tachometer-alt', link: '/dashboard' }
+    { name: 'Dashboard', icon: 'fa-tachometer-alt', link: '/dashboard' },
+    { name: 'Skill Analysis', icon: 'fa-chart-line', link: '/skill-analysis' }
     // Add more menu items here in the future
     // { name: 'Profile', icon: 'fa-user', link: '/profile' },
   ];
