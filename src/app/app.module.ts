@@ -9,6 +9,8 @@ import { DashboardModule } from './dashboard/dashboard.module';
 import { NavbarComponent } from './navbar/navbar.component';
 import { RouterModule } from '@angular/router';
 import { SkillAnalysisComponent } from './skill-analysis/skill-analysis.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @NgModule({
   declarations: [
@@ -22,6 +24,8 @@ import { SkillAnalysisComponent } from './skill-analysis/skill-analysis.componen
     HttpClientModule,
     AuthModule,
     DashboardModule,
+    FormsModule,
+    CommonModule,
     RouterModule.forRoot([]),
   ],
   providers: [],

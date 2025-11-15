@@ -14,31 +14,31 @@ a:focus {
 }
 
 .wrapper {
-    display: flex;
-    width: 100%;
-    align-items: stretch;
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  height: 100vh;
+  overflow: hidden;
 }
 
+/* Sidebar Styles */
 #sidebar {
-    min-width: 250px;
-    max-width: 250px;
+  min-width: 250px;
+  max-width: 250px;
     background-image: linear-gradient(135deg, #5f72bd 0%, #9b63b8 100%);
-    color: #fff;
-    transition: all 0.3s;
-    position: fixed;
+  color: #fff;
+  transition: all 0.3s;
+    position: relative;
     height: 100%;
-    z-index: 999;
+    z-index: 1040;
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     backdrop-filter: blur(10px); /* Frosted glass effect */
     border-right: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 #sidebar.active {
-    margin-left: -250px;
+  margin-left: -250px;
 }
-
-
-/* Suggested styles for your component's CSS file */
 
 .sidebar-header {
   padding: 20px;
@@ -57,15 +57,18 @@ a:focus {
   border: 3px solid rgba(255, 255, 255, 0.5);
 }
 
-.nav-link {
-    color: #fff;
+#sidebar .nav-link {
+  padding: 10px 20px;
+  font-size: 1.1em;
+  display: block;
+  color: #fff;
     border-radius: 5px;
     margin-bottom: 5px;
     transition: all 0.2s ease-in-out;
 }
 
-.nav-link:hover {
-    color: #fff;
+#sidebar .nav-link:hover {
+  color: #fff;
     background: rgba(255, 255, 255, 0.2);
     text-decoration: none;
 }
@@ -74,138 +77,69 @@ a:focus {
     transform: scale(1.1);
 }
 
-.nav-item.active .nav-link {
-    color: #fff;
-    background: rgba(0, 0, 0, 0.3);
+#sidebar .nav-item.active > .nav-link {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 3px solid #0d6efd; /* Bootstrap primary blue */
 }
 
-.nav-link i {
-    margin-right: 10px;
-    transition: all 0.2s ease-in-out;
+#sidebar .nav-link i {
+  margin-right: 10px;
+  transition: all 0.2s ease-in-out;
 }
 
-.nav-item .nav-link[href="#"],
-.nav-item .nav-link[style] {
-    cursor: pointer;
-}
-
+/* Content Area Styles */
 #content {
-    width: 100%;
-    padding: 20px;
-    min-height: 100vh;
-    transition: all 0.3s;
-    margin-left: 250px;
-    background-color: #efefef;
+  width: 100%;
+  min-height: 100vh;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
 }
 
-#content.active {
-    margin-left: 0;
-}
-
-#sidebarCollapse {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    color: #fff;
-    border-radius: 5px;
-    box-shadow: none;
-    transition: all 0.3s;
-}
-
-
-#sidebarCollapse:hover {
-    color: #9b63b8; /* Use gradient end color for hover */
-    transform: scale(1.1);
-}
-
-.fas {
-    color: #000;
-}
-
-.overlay {
-    display: none;
-    position: fixed;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 998;
-    opacity: 0;
-    transition: all 0.5s ease-in-out;
-}
-
-.overlay.active {
-    display: block;
-    opacity: 1;
-}
-
-@media (max-width: 768px) {
-    #sidebar {
-        margin-left: -250px;
-    }
-
-    #sidebar.active {
-        margin-left: 0;
-    }
-
-    #content {
-        margin-left: 0;
-    }
-
-    #content.active {
-        margin-left: 250px;
-    }
-    
-    #sidebarCollapse span {
-        display: none;
-    }
-}
-
-/* ---------------------------------------------------
-    CONTENT STYLE
------------------------------------------------------ */
-
-#sidebar.active~#content {
-    width: 100%;
-    margin-left: 0;
-}
-@media (max-width: 768px) {
-    #content {
-        margin-left: 0;
-    }
-
-    #sidebar.active~#content {
-        margin-left: 250px;
-    }
+/* Top Navbar in Content Area */
+#content .navbar {
+  padding: 1rem;
+  background: #f8f9fa; /* Light background for the top bar */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0; /* Prevent the navbar from shrinking */
 }
 
 .btn-gradient {
-  background: transparent;
+  background: linear-gradient(45deg, #0d6efd, #6f42c1); /* Example gradient */
   border: none;
-  transition: all 0.3s ease;
-  border-color: #5f72bd !important;
-}
-
-.btn-gradient i {
-  background: linear-gradient(135deg, #5f72bd 0%, #9b63b8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-size: 1.5rem; /* Increase size to make gradient more visible */
-}
-
-#sidebarCollapse {
-    color: #fff;
+  color: white;
 }
 
 .welcome-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(135deg, #5f72bd 0%, #9b63b8 100%);
+  background: linear-gradient(135deg, #5f72bd 0%, #9b63b8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  font-weight: 300;
 }
 
+/* Router Outlet Container */
 .comp-view {
-    height: 95%;
+  flex-grow: 1; /* Allow this container to fill the remaining space */
+  overflow-y: auto; /* Enable vertical scrolling */
+  padding: 20px;
+  background-color: #e9ecef; /* A light background for the content area */
+}
+
+/* Overlay for mobile view */
+.overlay {
+  display: none;
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1030; /* Below sidebar, above content */
+  opacity: 0;
+  transition: all 0.5s ease-in-out;
+}
+
+.overlay.active {
+  display: block;
+  opacity: 1;
 }
