@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import * as mammoth from 'mammoth';
 import * as pdfjsLib from 'pdfjs-dist';
+import { SkillsService } from '../services/skills.service';
 
 
 @Component({
@@ -8,15 +9,22 @@ import * as pdfjsLib from 'pdfjs-dist';
   templateUrl: './skill-analysis.component.html',
   styleUrls: ['./skill-analysis.component.css']
 })
-export class SkillAnalysisComponent {
+export class SkillAnalysisComponent implements OnInit {
   selectedOption: 'upload' | 'paste' = 'upload';
   resumeContent: string = '';
   jobField: string = '';
   fileName: string | null = null;
   isLoading: boolean = false;
 
-  constructor() {
+  constructor(private skillsService: SkillsService) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.mjs';
+  }
+
+  ngOnInit(): void {
+    this.skillsService.ping().subscribe(data => {
+      console.log(data);
+    });
+    // console.log(ping);
   }
 
   selectOption(option: 'upload' | 'paste') {
