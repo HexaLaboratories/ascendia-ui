@@ -29,14 +29,15 @@
   <!-- Page Content -->
   <div id="content">
     <nav class="navbar navbar-expand-lg navbar-dark">
-      <div class="container-fluid">
-        <button type="button" id="sidebarCollapse" class="btn" (click)="toggleSidebar()">
-          <i class="fas fa-align-left"></i>
-        </button>
-      </div>
+      <button type="button" id="sidebarCollapse" class="btn btn-gradient" (click)="toggleSidebar()">
+        <i class="fas fa-align-left"></i>
+      </button>
+      <h4 class="mb-0 mx-auto text-white">Welcome to Ascendia!</h4>
     </nav>
     <!-- This is where the content of your other components will be rendered -->
-    <router-outlet></router-outlet>
+     <span class="comp-view">
+       <router-outlet></router-outlet>
+     </span>
   </div>
 </div>
 

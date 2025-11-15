@@ -44,7 +44,7 @@ export class AuthService {
     localStorage.removeItem('given_name');
     localStorage.removeItem('family_name');
     this.loggedIn.next(false);
-    this.router.navigate(['/login']);
+    window.location.href = '/login';
   }
 
   getFirstName(): string | null {

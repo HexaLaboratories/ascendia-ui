@@ -176,3 +176,25 @@ a:focus {
         margin-left: 250px;
     }
 }
+
+.btn-gradient {
+  background: transparent;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-gradient i {
+  background: linear-gradient(135deg, #5f72bd 0%, #9b63b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 1.5rem; /* Increase size to make gradient more visible */
+}
+
+#sidebarCollapse {
+    color: #fff;
+}
+
+.comp-view {
+    height: 95%;
+}
