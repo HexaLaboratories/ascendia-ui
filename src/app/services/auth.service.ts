@@ -54,4 +54,8 @@ export class AuthService {
   getUserPicture(): string | null {
     return localStorage.getItem('picture');
   }
+
+  getUserEmail(): string | null {
+    return localStorage.getItem('email');
+  }
 }

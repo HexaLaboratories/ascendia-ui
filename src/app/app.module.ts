@@ -5,13 +5,13 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { AuthModule } from './auth/auth.module';
-import { DashboardModule } from './dashboard/dashboard.module';
-import { NavbarComponent } from './navbar/navbar.component';
+import { DashboardModule } from './components/dashboard/dashboard.module';
 import { RouterModule } from '@angular/router';
-import { SkillAnalysisComponent } from './skill-analysis/skill-analysis.component';
+import { SkillAnalysisComponent } from './components/skill-analysis/skill-analysis.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthInterceptor } from './auth/auth.interceptor';
+import { NavbarComponent } from './components/navbar/navbar.component';
 
 @NgModule({
   declarations: [
