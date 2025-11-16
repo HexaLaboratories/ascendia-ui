@@ -1,1 +1,33 @@
-<p>skill-analysis works!</p>
+<div class="skill-analysis-container">
+  <h2>Skill Analysis</h2>
+  <p>Upload or paste your resume and specify a job field to get a detailed analysis of your skills.</p>
+
+  <div class="card">
+    <div class="input-options">
+      <button (click)="selectOption('upload')" [class.active]="selectedOption === 'upload'">
+        <i class="fas fa-upload"></i> Upload Resume
+      </button>
+      <button (click)="selectOption('paste')" [class.active]="selectedOption === 'paste'">
+        <i class="fas fa-paste"></i> Paste Resume
+      </button>
+    </div>
+
+    <div *ngIf="selectedOption === 'upload'" class="upload-section">
+      <label for="resume-upload" class="file-upload-label">
+        <span>{{ fileName ? fileName : 'Choose a file...' }}</span>
+        <input id="resume-upload" type="file" (change)="onFileSelected($event)" accept=".pdf,.doc,.docx,.txt" hidden>
+      </label>
+    </div>
+
+    <div class="textarea-container">
+      <div *ngIf="isLoading" class="loading-overlay">
+        <div class="spinner"></div>
+      </div>
+      <textarea [(ngModel)]="resumeContent" placeholder="Paste your resume here or see the transcript of your uploaded file." [disabled]="isLoading"></textarea>
+    </div>
+
+    <input type="text" [(ngModel)]="jobField" placeholder="Enter a Field (e.g., Backend Engineer)">
+
+    <button (click)="onSubmit()" class="submit-btn">Analyze Skills</button>
+  </div>
+</div>

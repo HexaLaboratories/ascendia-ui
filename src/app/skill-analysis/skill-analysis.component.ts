@@ -1,10 +1,95 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import * as mammoth from 'mammoth';
+import * as pdfjsLib from 'pdfjs-dist';
+import { SkillsService } from '../services/skills.service';
+
 
 @Component({
   selector: 'app-skill-analysis',
   templateUrl: './skill-analysis.component.html',
   styleUrls: ['./skill-analysis.component.css']
 })
-export class SkillAnalysisComponent {
+export class SkillAnalysisComponent implements OnInit {
+  selectedOption: 'upload' | 'paste' = 'upload';
+  resumeContent: string = '';
+  jobField: string = '';
+  fileName: string | null = null;
+  isLoading: boolean = false;
 
+  constructor(private skillsService: SkillsService) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.mjs';
+  }
+
+  ngOnInit(): void {
+    this.skillsService.ping().subscribe(data => {
+      console.log(data);
+    });
+    // console.log(ping);
+  }
+
+  selectOption(option: 'upload' | 'paste') {
+    this.selectedOption = option;
+  }
+
+  async onFileSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+      this.fileName = file.name;
+      this.isLoading = true;
+      this.resumeContent = ''; // Clear previous content
+
+      try {
+        switch (file.type) {
+          case 'text/plain':
+            this.resumeContent = await this.readTextFile(file);
+            break;
+          case 'application/pdf':
+            this.resumeContent = await this.readPdfFile(file);
+            break;
+          case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
+            this.resumeContent = await this.readDocxFile(file);
+            break;
+          default:
+            this.resumeContent = `File type "${file.type}" is not supported for content extraction.`;
+        }
+      } catch (error: any) {
+        console.error('Error parsing file:', error);
+        this.resumeContent = `Error processing file: ${error.message}`;
+      } finally {
+        this.isLoading = false;
+      }
+    }
+  }
+
+  private readTextFile(file: File): Promise<string> {
+    return file.text();
+  }
+
+  private async readPdfFile(file: File): Promise<string> {
+    const arrayBuffer = await file.arrayBuffer();
+    const typedarray = new Uint8Array(arrayBuffer);
+    const pdf = await pdfjsLib.getDocument(typedarray).promise;
+    let text = '';
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      text += content.items.map(item => (item as any).str).join(' ') + '\n';
+    }
+    return text;
+  }
+
+  private async readDocxFile(file: File): Promise<string> {
+    const arrayBuffer = await file.arrayBuffer();
+    const result = await mammoth.extractRawText({ arrayBuffer });
+    return result.value;
+  }
+
+  onSubmit(): void {
+    console.log('Submitting Skill Analysis Request...');
+    console.log('Job Field:', this.jobField);
+    console.log('Resume Content:', this.resumeContent);
+    // TODO: Implement backend API call here.
+    // e.g., this.http.post('/api/skill-analysis', { jobField: this.jobField, resume: this.resumeContent });
+  }
 }
