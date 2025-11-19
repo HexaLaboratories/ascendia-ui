@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import * as mammoth from 'mammoth';
+import { Router } from '@angular/router';
 import * as pdfjsLib from 'pdfjs-dist';
-import { SkillsService } from '../services/skills.service';
+import { SkillsService } from '../../services/skills.service';
+import { AuthService } from 'src/app/services/auth.service';
 
 
 @Component({
@@ -15,16 +17,15 @@ export class SkillAnalysisComponent implements OnInit {
   jobField: string = '';
   fileName: string | null = null;
   isLoading: boolean = false;
+  userEmail: string | null = null;
 
-  constructor(private skillsService: SkillsService) {
+
+  constructor(private skillsService: SkillsService, private authService: AuthService, private router: Router) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.mjs';
   }
 
   ngOnInit(): void {
-    this.skillsService.ping().subscribe(data => {
-      console.log(data);
-    });
-    // console.log(ping);
+    this.userEmail = this.authService.getUserEmail();
   }
 
   selectOption(option: 'upload' | 'paste') {
@@ -89,7 +90,17 @@ export class SkillAnalysisComponent implements OnInit {
     console.log('Submitting Skill Analysis Request...');
     console.log('Job Field:', this.jobField);
     console.log('Resume Content:', this.resumeContent);
-    // TODO: Implement backend API call here.
-    // e.g., this.http.post('/api/skill-analysis', { jobField: this.jobField, resume: this.resumeContent });
+    // let response = {"missingSkills": ["A", "B", "C"], "atsScore": 80, "expectedAtsScore": 90};
+    // this.router.navigate(['/skill-report'], { state: { data: response } });
+    this.skillsService.analyzeSkills(this.resumeContent, this.jobField, this.userEmail || '').subscribe(
+      (response: any) => {
+        console.log('Skill Analysis Response:', response);
+        this.router.navigate(['/skill-report'], { state: { data: response } });
+      },
+      (error: any) => {
+        console.error('Skill Analysis Error:', error);
+        // Handle the error as needed
+      }
+    )
   }
 }

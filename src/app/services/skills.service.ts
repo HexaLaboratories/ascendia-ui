@@ -14,4 +14,13 @@ export class SkillsService {
   ping() {
     return this.http.get(`${this.backendUrl}/api/skills/ping`);
   }
+
+  analyzeSkills(resumeContent: string, careerField: string, email: string) {
+    let body = {
+      resumeContent: resumeContent,
+      careerField: careerField,
+      email: email
+    }
+    return this.http.post(`${this.backendUrl}/api/skills/analyze`, body);
+  }
 }
