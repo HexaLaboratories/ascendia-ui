@@ -81,7 +81,7 @@
 
 .gauge-center {
   position: absolute;
-  top: 65%;
+  top: 70%;
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: 2.5rem;
@@ -89,17 +89,39 @@
   color: #2c3e50;
 }
 
+.expected-score-text {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  font-weight: normal;
+  margin-top: 1px;
+}
+
+.gauge-data-value.low {
+  color: #e74c3c; /* Red for low scores */
+}
+
+.gauge-data-value.medium {
+  color: #f1c40f; /* Yellow for medium scores */
+}
+
+.gauge-data-value.high {
+  color: #2ecc71; /* Green for high scores */
+}
+
 .gauge-marker {
   transform-origin: 50px 50px;
   transition: transform 1s ease-in-out; 
 }
 
-.gauge-marker-text {
-  font-size: 6px;
-  fill: #e74c3c;
-  text-anchor: middle;
-  font-weight: bold;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.stopper {
+  stroke: #34495e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: transform 0.5s ease-in-out;
+}
+
+.expected-stopper {
+  stroke: #7f8c8d;
 }
 
 /* Skills List Styles */
