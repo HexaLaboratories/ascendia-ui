@@ -1,0 +1,43 @@
+<div class="report-container">
+  <div class="report-header">
+    <h1>Skill Analysis Report</h1>
+    <p>Here's a breakdown of your skills and how you match up.</p>
+  </div>
+
+  <div class="report-body">
+    <div class="gauge-container card">
+      <h2>ATS Score</h2>
+      <div class="gauge">
+        <svg viewBox="0 0 100 57" class="gauge-svg">
+          <defs>
+            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e74c3c" />
+              <stop offset="50%" stop-color="#f1c40f" />
+              <stop offset="100%" stop-color="#2ecc71" />
+            </linearGradient>
+          </defs>
+          <path class="gauge-background" d="M 10 50 A 40 40 0 0 1 90 50"></path>
+          <path class="gauge-value" stroke-linecap="round" [attr.stroke-dasharray]="(gaugeValue / 100 * 125.6) + ' 125.6'" d="M 10 50 A 40 40 0 0 1 90 50"></path>
+          
+          <!-- Expected Score Marker -->
+          <g class="gauge-marker" [attr.transform]="'rotate(' + (expectedAtsScore / 100 * 180 - 90) + ' 50 50)'">
+            <line x1="50" y1="50" x2="50" y2="12" stroke-width="1.5"></line>
+            <text [attr.transform]="'rotate(' + -(expectedAtsScore / 100 * 180 - 90) + ' 50 8)'" 
+                  x="50" y="8" class="gauge-marker-text">Expected: {{ expectedAtsScore }}%</text>
+          </g>
+        </svg>
+        <div class="gauge-center">
+          <span class="gauge-data-value">{{ atsScore }}%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-container card">
+      <h2>Missing Skills</h2>
+      <p>Focus on these skills to improve your score.</p>
+      <ul class="skills-list">
+        <li *ngFor="let skill of missingSkills" class="skill-item">{{ skill }}</li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import * as mammoth from 'mammoth';
+import { Router } from '@angular/router';
 import * as pdfjsLib from 'pdfjs-dist';
 import { SkillsService } from '../../services/skills.service';
 import { AuthService } from 'src/app/services/auth.service';
@@ -19,7 +20,7 @@ export class SkillAnalysisComponent implements OnInit {
   userEmail: string | null = null;
 
 
-  constructor(private skillsService: SkillsService, private authService: AuthService) {
+  constructor(private skillsService: SkillsService, private authService: AuthService, private router: Router) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdf.worker.min.mjs';
   }
 
@@ -89,15 +90,17 @@ export class SkillAnalysisComponent implements OnInit {
     console.log('Submitting Skill Analysis Request...');
     console.log('Job Field:', this.jobField);
     console.log('Resume Content:', this.resumeContent);
-    this.skillsService.analyzeSkills(this.resumeContent, this.jobField, this.userEmail || '').subscribe(
-      (response: any) => {
-        console.log('Skill Analysis Response:', response);
-        // Handle the response as needed
-      },
-      (error: any) => {
-        console.error('Skill Analysis Error:', error);
-        // Handle the error as needed
-      }
-    )
+    let response = {"missingSkills": ["A", "B", "C"], "atsScore": 80, "expectedAtsScore": 90};
+    this.router.navigate(['/skill-report'], { state: { data: response } });
+    // this.skillsService.analyzeSkills(this.resumeContent, this.jobField, this.userEmail || '').subscribe(
+    //   (response: any) => {
+    //     console.log('Skill Analysis Response:', response);
+    //     this.router.navigate(['/skill-report'], { state: { data: response } });
+    //   },
+    //   (error: any) => {
+    //     console.error('Skill Analysis Error:', error);
+    //     // Handle the error as needed
+    //   }
+    // )
   }
 }

@@ -12,12 +12,14 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthInterceptor } from './auth/auth.interceptor';
 import { NavbarComponent } from './components/navbar/navbar.component';
+import { SkillReportComponent } from './components/skill-report/skill-report.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     NavbarComponent,
-    SkillAnalysisComponent
+    SkillAnalysisComponent,
+    SkillReportComponent
   ],
   imports: [
     BrowserModule,
